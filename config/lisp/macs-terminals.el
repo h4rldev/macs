@@ -54,18 +54,19 @@ The treemacs root when an explorer is open, else the current project root."
   "Toggle the ID terminal for the current project in a SIDE window."
   (let* ((name (macs--vterm-name id))
          (buf (get-buffer name))
-         (win (and buf (get-buffer-window buf))))
+         (win (and buf (get-buffer-window buf t))))
     (if win
         (delete-window win)
-      (select-window
-       (display-buffer
-        (macs--vterm name)
-        (if (eq side 'below)
-            `((display-buffer-reuse-window display-buffer-below-selected)
-              (window-height . 0.3))
-          `((display-buffer-reuse-window display-buffer-in-side-window)
-            (side . ,side)
-            (window-width . 0.4))))))))
+      (let ((win (with-selected-frame (macs--root-frame)
+                   (display-buffer
+                    (macs--vterm name)
+                    (if (eq side 'below)
+                        `((display-buffer-reuse-window display-buffer-below-selected)
+                          (window-height . 0.3))
+                      `((display-buffer-reuse-window display-buffer-in-side-window)
+                        (side . ,side)
+                        (window-width . 0.4)))))))
+        (when win (select-window win))))))
 
 (defun macs-vterm-vertical ()
   "Toggle a terminal on the right, keeping its session."
@@ -109,20 +110,22 @@ The treemacs root when an explorer is open, else the current project root."
         (delete-frame macs-vterm-float-frame)
         (setq macs-vterm-float-frame nil))
     (let* ((buf (macs--vterm (macs--vterm-name "float")))
-           (win (display-buffer
-                 buf
-                 '((display-buffer-reuse-window display-buffer-in-child-frame)
-                   (child-frame-parameters
-                    . ((minibuffer . nil)
-                       (undecorated . t)
-                       (width . 0.6)
-                       (height . 0.4)
-                       (internal-border-width . 2)
-                       (left-fringe . 0)
-                       (right-fringe . 0))))))
+           (win (with-selected-frame (macs--root-frame)
+                  (display-buffer
+                   buf
+                   '((display-buffer-reuse-window display-buffer-in-child-frame)
+                     (child-frame-parameters
+                      . ((minibuffer . nil)
+                         (undecorated . t)
+                         (width . 0.6)
+                         (height . 0.4)
+                         (internal-border-width . 2)
+                         (left-fringe . 0)
+                         (right-fringe . 0)))))))
            (frame (window-frame win)))
       (setq macs-vterm-float-frame frame)
       (set-frame-parameter frame 'macs-float t)
+      (set-frame-parameter frame 'macs-float-buffer (buffer-name buf))
       (macs--center-frame frame)
       (select-frame-set-input-focus frame))))
 
@@ -140,7 +143,8 @@ The treemacs root when an explorer is open, else the current project root."
   "Close the window (or child frame) showing BUF when its shell exits."
   (when-let* ((win (and (buffer-live-p buf) (get-buffer-window buf t))))
     (let ((frame (window-frame win)))
-      (if (frame-parameter frame 'macs-float)
+      (if (and (frame-parameter frame 'macs-float)
+               (equal (frame-parameter frame 'macs-float-buffer) (buffer-name buf)))
           (progn
             (setq macs-vterm-float-frame nil)
             (delete-frame frame))

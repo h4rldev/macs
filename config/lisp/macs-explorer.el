@@ -17,6 +17,15 @@
   (require 'treemacs-nerd-icons)
   (treemacs-nerd-icons-config))
 
+(defun macs--explorer-root-frame (&rest _)
+  "Select the top-level frame before opening the explorer."
+  (let ((frame (macs--root-frame)))
+    (unless (eq frame (selected-frame))
+      (select-frame-set-input-focus frame))))
+
+(advice-add 'treemacs :before #'macs--explorer-root-frame)
+(advice-add 'treemacs-select-window :before #'macs--explorer-root-frame)
+
 (global-set-key (kbd "C-c e") #'treemacs)
 (global-set-key (kbd "C-S-e")   #'treemacs-select-window)
 

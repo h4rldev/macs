@@ -30,6 +30,15 @@
 (global-set-key (kbd "C-c <left>")  #'winner-undo)
 (global-set-key (kbd "C-c <right>") #'winner-redo)
 
+(defun macs--root-frame ()
+  "Return the top-level frame of the selected frame.
+Child frames (such as the floating terminal) cannot host side
+windows, so terminals and the explorer open in this frame instead."
+  (let ((frame (selected-frame)))
+    (while (frame-parent frame)
+      (setq frame (frame-parent frame)))
+    frame))
+
 ;;; Files
 (setq create-lockfiles nil
       backup-directory-alist `(("." . ,(expand-file-name "backups/" user-emacs-directory)))
