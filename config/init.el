@@ -14,6 +14,7 @@
 
 (require 'yasnippet)
 (require 'envrc)
+(setq envrc-async t)
 
 (require 'macs-ui)
 (require 'macs-start)
