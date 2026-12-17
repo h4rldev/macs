@@ -26,6 +26,7 @@
 (require 'macs-clipboard)
 (require 'macs-treesitter)
 (require 'macs-web)
+(require 'macs-wakatime)
 (require 'macs-erlang)
 
 (run-with-idle-timer
@@ -35,6 +36,7 @@
    (yas-global-mode 1)
    (apheleia-global-mode 1)
    (envrc-global-mode 1)
+   (global-wakatime-mode 1)
    (macs-start--recompute-mtimes)))
 
 (keymap-set envrc-mode-map "C-c d" 'envrc-command-map)

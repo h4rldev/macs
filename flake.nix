@@ -149,11 +149,13 @@
         macs-epkgs.zig-mode
         macs-epkgs.kdl-mode
         macs-epkgs.markdown-mode
+        macs-epkgs.wakatime-mode
         
         pkgs.zoxide
         pkgs.ripgrep
         pkgs.fd
         pkgs.wl-clipboard
+        pkgs.wakatime-cli
       ];
 
       macs = macs-epkgs.withPackages (_:

@@ -22,7 +22,6 @@
 (vertico-mode 1)
 (marginalia-mode 1)
 
-
 (require 'corfu-auto)
 (setq corfu-auto t
       corfu-auto-delay 0.15
