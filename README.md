@@ -119,7 +119,7 @@ whichever list is used, and `discord` adds elcord.
 - `config/lisp/macs-terminals.el` - vterm (floating, vertical, horizontal)
 - `config/lisp/macs-lsp.el` - eglot, flymake, elisp linting
 - `config/lisp/macs-treesitter.el` - tree-sitter modes and grammar installs
-- `config/lisp/macs-doxygen.el` - Doxygen tags, completion, and doxymin
+- `config/lisp/macs-doxygen.el` - Doxygen continuation, alignment, tags, completion, and doxymin
 - `config/lisp/macs-discord.el` - elcord presence (opt-in, no-op otherwise)
 - `config/lisp/macs-clipboard.el` - `wl-copy` kill bridge for PGTK
 
@@ -233,6 +233,9 @@ Editing:
 | `C-c a` | eglot-code-actions |
 | `C-c f` | eglot-format-buffer |
 | `C-c r` | eglot-rename |
+| `C-x C-d n` | macs-doxygen-normalize-comment |
+
+In Doxygen comments, `RET` continues the comment with an aligned `*` / `///` prefix.
 
 Start screen keys: `r` scan, `R` new project, `a` all/recent, `s` search,
 `?` status, `g` refresh, `d` open dir, `q` quit, `RET` open the project under
