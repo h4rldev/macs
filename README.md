@@ -113,11 +113,13 @@ whichever list is used, and `discord` adds elcord.
 - `config/init.el` - entry point; requires every module in `config/lisp/`
 - `config/lisp/macs-ui.el` - theme, chrome, scrolling, editing defaults, keys
 - `config/lisp/macs-start.el` - the `*macs*` start screen
+- `config/lisp/macs-dir-locals.el` - project trust and `.dir-locals.el` helper
 - `config/lisp/macs-completion.el` - vertico, corfu, consult, embark, zoxide
 - `config/lisp/macs-explorer.el` - treemacs
 - `config/lisp/macs-terminals.el` - vterm (floating, vertical, horizontal)
 - `config/lisp/macs-lsp.el` - eglot, flymake, elisp linting
 - `config/lisp/macs-treesitter.el` - tree-sitter modes and grammar installs
+- `config/lisp/macs-doxygen.el` - Doxygen tags, completion, and doxymin
 - `config/lisp/macs-discord.el` - elcord presence (opt-in, no-op otherwise)
 - `config/lisp/macs-clipboard.el` - `wl-copy` kill bridge for PGTK
 
@@ -232,8 +234,9 @@ Editing:
 | `C-c f` | eglot-format-buffer |
 | `C-c r` | eglot-rename |
 
-Start screen keys: `r` scan, `a` all/recent, `g` refresh, `q` quit, `RET` open
-the project under point.
+Start screen keys: `r` scan, `R` new project, `a` all/recent, `s` search,
+`?` status, `g` refresh, `d` open dir, `q` quit, `RET` open the project under
+point.
 
 ### Aliases for a Swedish keyboard
 
@@ -254,7 +257,11 @@ These replace bindings that need AltGr or Shift plus a number.
 
 `*macs*` shows the most recently edited projects (top 10 by newest file mtime),
 each a clickable button with its path. Opening a project sets the working
-directory and roots treemacs on it, expanded.
+directory, roots treemacs on it expanded, and opens its root in Dired in the
+main window. Pressing `s` filters the listed projects fuzzily as you type
+(`C-u s` clears, `C-g` restores the previous filter), and `?` reports project
+scan and mtime refresh status. `R` prompts for a project under the first root,
+creating and remembering it if new.
 
 `macs-project-roots` auto-detects among `~/projects`, `~/Projects`, `~/code`,
 `~/src`, `~/dev`, `~/repos`, and `~/git`, falling back to `~/projects`. The mtime

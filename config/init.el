@@ -18,6 +18,7 @@
 
 (require 'macs-ui)
 (require 'macs-start)
+(require 'macs-dir-locals)
 (require 'macs-completion)
 (require 'macs-explorer)
 (require 'macs-terminals)
@@ -25,6 +26,7 @@
 (require 'macs-discord)
 (require 'macs-clipboard)
 (require 'macs-treesitter)
+(require 'macs-doxygen)
 (require 'macs-web)
 (require 'macs-wakatime)
 (require 'macs-erlang)

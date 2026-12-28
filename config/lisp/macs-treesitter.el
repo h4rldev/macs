@@ -8,6 +8,7 @@
 (require 'treesit)
 (require 'treesit-auto)
 (require 'kdl-mode)
+(require 'c-ts-mode)
 
 ;; Emacs' built-in markdown-ts-mode is experimental and needs a second
 ;; grammar (`markdown-inline') that treesit-auto does not manage; use the
@@ -23,6 +24,10 @@
 (setopt treesit-auto-install-grammar 'ask)
 
 (global-treesit-auto-mode 1)
+
+;; Emacs 31 highlights doxygen comments in c-ts-mode/c++-ts-mode via an
+;; embedded tree-sitter-doxygen grammar.
+(setq c-ts-mode-enable-doxygen t)
 
 ;; Expose treesit-auto's whole recipe catalog so
 ;; `M-x treesit-install-language-grammar` can install any language by hand.
@@ -56,6 +61,7 @@
 ;; kdl-mode's `node_field_comment' rule is malformed; its nested query
 ;; hangs Emacs's query compiler.  The flat patterns match the same nodes.
 (with-eval-after-load 'kdl-mode
+  (setq-default kdl-indent-level 2)
   (setq kdl-treesit-font-locks
         (mapcar
          (lambda (setting)

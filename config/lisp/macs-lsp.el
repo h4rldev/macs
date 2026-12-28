@@ -26,9 +26,11 @@
                  default-directory)))))
     (add-to-list 'trusted-content dir)
     (customize-save-variable 'trusted-content trusted-content)
-    (when (bound-and-true-p flymake-mode)
-      (flymake-mode -1)
-      (flymake-mode 1))
+    (dolist (buf (buffer-list))
+      (with-current-buffer buf
+        (when (and (bound-and-true-p flymake-mode)
+                   (trusted-content-p))
+          (flymake-start nil t))))
     (message "Trusted %s" dir)))
 
 (defun macs-eglot-maybe ()

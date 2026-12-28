@@ -149,6 +149,7 @@
         macs-epkgs.zig-mode
         macs-epkgs.kdl-mode
         macs-epkgs.markdown-mode
+        macs-epkgs.doxymin
         macs-epkgs.wakatime-mode
         
         pkgs.zoxide
@@ -275,6 +276,16 @@
         type = "app";
         program = "${self.packages.${system}.default}/bin/emacs";
         meta.description = "Run macs, a minimal custom Emacs";
+      };
+    });
+
+    devShells = forAll (system: let
+      pkgs = import nixpkgs { inherit system; };
+    in {
+      default = pkgs.mkShell {
+        packages = with pkgs; [
+          rom
+        ];
       };
     });
   };
