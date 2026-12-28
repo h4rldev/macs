@@ -57,19 +57,15 @@ Set this to your projects directory, e.g. (list \"~/work\")."
   :group 'macs)
 
 (defun macs-open-project (dir)
-  "Make DIR the active project, open the explorer on it, and visit it in Dired."
+  "Make DIR the active project and open the explorer on it, expanded."
   (setq default-directory (file-name-as-directory dir))
-  (let ((main (selected-window)))
-    (treemacs-add-and-display-current-project-exclusively)
-    (when-let* ((buf (treemacs-get-local-buffer)))
-      (with-current-buffer buf
-        (goto-char (point-min))
-        (when-let* ((btn (treemacs-current-button)))
-          (unless (treemacs-is-node-expanded? btn)
-            (treemacs--expand-root-node btn)))))
-    (when (window-live-p main)
-      (select-window main)
-      (dired dir))))
+  (treemacs-add-and-display-current-project-exclusively)
+  (when-let* ((buf (treemacs-get-local-buffer)))
+    (with-current-buffer buf
+      (goto-char (point-min))
+      (when-let* ((btn (treemacs-current-button)))
+        (unless (treemacs-is-node-expanded? btn)
+          (treemacs--expand-root-node btn))))))
 
 (defun macs-start--rows (projects)
   "Calculates the starting rows from PROJECTS."

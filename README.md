@@ -257,11 +257,10 @@ These replace bindings that need AltGr or Shift plus a number.
 
 `*macs*` shows the most recently edited projects (top 10 by newest file mtime),
 each a clickable button with its path. Opening a project sets the working
-directory, roots treemacs on it expanded, and opens its root in Dired in the
-main window. Pressing `s` filters the listed projects fuzzily as you type
-(`C-u s` clears, `C-g` restores the previous filter), and `?` reports project
-scan and mtime refresh status. `R` prompts for a project under the first root,
-creating and remembering it if new.
+directory and opens treemacs on it expanded. Pressing `s` filters the listed
+projects fuzzily as you type (`C-u s` clears, `C-g` restores the previous
+filter), and `?` reports project scan and mtime refresh status. `R` prompts for
+a project under the first root, creating and remembering it if new.
 
 `macs-project-roots` auto-detects among `~/projects`, `~/Projects`, `~/code`,
 `~/src`, `~/dev`, `~/repos`, and `~/git`, falling back to `~/projects`. The mtime
